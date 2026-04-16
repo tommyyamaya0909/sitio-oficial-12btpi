@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Servicios - BTPI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset básico: quita márgenes y rellenos por defecto, asegura que el padding no afecte el ancho total */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* Estilos globales del cuerpo: fondo negro, texto blanco y fuente principal de código */
+        body { background-color: #010203; color: #fff; font-family: 'Fira Code', monospace; padding: 50px; }
+        
+        /* Estilo del título principal con efecto de brillo (text-shadow) y letras mayúsculas */
+        .titulo-central {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            color: #00f2fe;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Contenedor que alinea las tarjetas una debajo de otra con una separación de 25px */
+        .contenedor-servicios {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Estructura de la tarjeta: usa Grid para separar la imagen (250px) del texto (resto del espacio) */
+        .tarjeta-servicio {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            background: rgba(2, 8, 18, 0.9);
+            border: 1px solid #1a1a1a;
+            border-left: 5px solid #ff0055; /* Borde decorativo rosado a la izquierda */
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        /* Efecto al pasar el mouse: cambia el color del borde y se agranda ligeramente */
+        .tarjeta-servicio:hover {
+            border-color: #00f2fe;
+            transform: scale(1.01);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.1);
+        }
+
+        /* Contenedor de la imagen del servicio */
+        .foto-servicio {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            overflow: hidden;
+        }
+
+        /* Ajuste de imagen: 'cover' para que no se deforme y opacidad inicial baja */
+        .foto-servicio img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            transition: 0.5s;
+        }
+
+        /* Al pasar el mouse por la tarjeta, la imagen recupera su brillo total */
+        .tarjeta-servicio:hover .foto-servicio img {
+            opacity: 1;
+        }
+
+        /* Contenedor de los textos: títulos y párrafos */
+        .info-servicio {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Estilo para los nombres de los servicios */
+        .info-servicio h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00f2fe;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        /* Estilo para las descripciones de los servicios */
+        .info-servicio p {
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Número decorativo grande en la esquina inferior derecha de cada tarjeta */
+        .numero-servicio {
+            color: rgba(255, 0, 85, 0.3);
+            font-size: 3rem;
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            bottom: 0;
+            font-family: 'Orbitron', sans-serif;
+        }
+		
+        /* --- PIE DE PÁGINA --- */
+        /* Estructura del footer con 3 columnas de contenido */
+        .pie-pagina {
+            background-color: #020408; 
+            border-top: 2px solid #00f2fe;
+            padding: 50px 5% 20px 5%; 
+            margin-top: 50px; 
+
+            font-family: 'Fira Code', monospace;
+        }
+
+        .pie-contenido {
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 40px; 
+            max-width: 1200px; 
+            margin: 0 auto;
+        }
+
+        .pie-columna h4 { 
+            font-family: 'Orbitron', sans-serif; 
+            color: #00f2fe; 
+            margin-bottom: 20px; 
+            text-transform: uppercase; 
+        }
+
+        .pie-columna p, .pie-columna li { 
+            color: #888; 
+            font-size: 0.9rem; 
+            line-height: 1.6; 
+            list-style: none; 
+        }
+
+        .pie-columna ul li { 
+            margin-bottom: 10px; 
+            transition: 0.3s; 
+        }
+
+        .pie-columna ul li:hover { 
+            color: #fff; 
+            padding-left: 5px; 
+        }
+
+        .barra-derechos {
+            text-align: center; 
+            margin-top: 50px; 
+            padding-top: 20px; 
+            border-top: 1px solid #1a1a1a;
+            color: #444; 
+            font-size: 0.8rem; 
+            letter-spacing: 1px;
+        }
+
+        .resaltado-tech { color: #ff0055; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1 class="titulo-central">SERVICIOS TÉCNICOS PROFESIONALES</h1>
+
+    <div class="contenedor-servicios">
+
+        <div class="tarjeta-servicio" style="position: relative;">
+            <div class="foto-servicio">
+                <img src="Imagenes/mantenimiento.webp" alt="Mantenimiento">
+            </div>
+            <div class="info-servicio">
+                <h2>1. Mantenimiento Preventivo y Correctivo</h2>
+                <p>Diagnóstico completo de hardware para evitar fallas futuras y reparación inmediata de componentes defectuosos en equipos de escritorio y laptops.</p>
+            </div>
+            <div class="numero-servicio">01</div>
+        </div>
+
+        <div class="tarjeta-servicio" style="position: relative;">
+            <div class="foto-servicio">
+                <img src="Imagenes/limpieza.jpg" alt="Limpieza">
+            </div>
+            <div class="info-servicio">
+                <h2>2. Limpieza Interna y Externa</h2>
+                <p>Eliminación de polvo en componentes críticos, lubricación de ventiladores y aplicación de pasta térmica para mantener temperaturas óptimas.</p>
+            </div>
+            <div class="numero-servicio">02</div>
+        </div>
+
+        <div class="tarjeta-servicio" style="position: relative;">
+            <div class="foto-servicio">
+                <img src="Imagenes/software.jpg" alt="Instalación">
+            </div>
+            <div class="info-servicio">
+                <h2>3. Instalación de Software y Sistemas Operativos</h2>
+                <p>Formateo e instalación de Windows 10/11, paquetería de Office, drivers actualizados y programas especializados según la necesidad del cliente.</p>
+            </div>
+            <div class="numero-servicio">03</div>
+        </div>
+
+        <div class="tarjeta-servicio" style="position: relative;">
+            <div class="foto-servicio">
+                <img src="Imagenes/antivirus.webp" alt="Antivirus">
+            </div>
+            <div class="info-servicio">
+                <h2>4. Eliminación de Virus y Malware</h2>
+                <p>Limpieza profunda de amenazas, troyanos y software publicitario que pone en riesgo tu información y la seguridad de tu sistema.</p>
+            </div>
+            <div class="numero-servicio">04</div>
+        </div>
+
+        <div class="tarjeta-servicio" style="position: relative;">
+            <div class="foto-servicio">
+                <img src="Imagenes/optimizacion.jpg" alt="Optimización">
+            </div>
+            <div class="info-servicio">
+                <h2>5. Optimización de Rendimiento</h2>
+                <p>Aceleración del sistema mediante la gestión de procesos de inicio, limpieza de archivos temporales y configuración avanzada para una mayor fluidez.</p>
+            </div>
+            <div class="numero-servicio">05</div>
+        </div>
+
+    </div>
+	
+    <footer class="pie-pagina">
+        <div class="pie-contenido">
+            <div class="pie-columna">
+                <h4>BTP INFORMÁTICA</h4>
+                <p>Formando los líderes tecnológicos del mañana en el Instituto Gubernamental Polivalente Roberto Micheletti Baín.</p>
+                <p style="margin-top: 15px;">Agua Blanca Sur, El Progreso, Yoro.</p>
+            </div>
+            <div class="pie-columna">
+                <h4>ESPECIALIDADES</h4>
+                <ul>
+                    <li>Software y Desarrollo</li>
+                    <li>Hardware y Redes</li>
+                    <li>Mantenimiento Técnico</li>
+                </ul>
+            </div>
+            <div class="pie-columna">
+                <h4>ESTADO CENTRAL</h4>
+                <p>Sede: BTPI - Micheletti</p>
+                <p>Labs: <span class="resaltado-tech">OPERATIVOS 100%</span></p>
+                <p>Versión Académica: 2026</p>
+            </div>
+        </div>
+        <div class="barra-derechos">
+            <p>&copy; 2026 BACHILLERATO TÉCNICO PROFESIONAL EN INFORMÁTICA - INSTITUTO GUBERNAMENTAL POLIVALENTE ROBERTO MICHELETTI BAÍN</p>
+        </div>
+    </footer>
+
+</body>
+</html>

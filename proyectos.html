@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Proyectos - BTPI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* RESET BÁSICO */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* CUERPO */
+        body { 
+            background: radial-gradient(circle at top, #0a1122 0%, #010203 100%); 
+            color: #fff; 
+            font-family: 'Fira Code', monospace; 
+            padding: 60px 20px;
+            line-height: 1.6;
+        }
+        
+        /* ENCABEZADO */
+        .header-seccion { text-align: center; margin-bottom: 80px; }
+        
+        .header-seccion h1 { 
+            font-family: 'Orbitron', sans-serif; 
+            color: #00f2fe; 
+            font-size: 2.8rem; 
+            text-transform: uppercase; 
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+            margin-bottom: 20px;
+        }
+
+        .header-seccion p { 
+            color: #888; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            font-size: 1rem;
+        }
+
+        /* GRID */
+        .contenedor-grid { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+        }
+        
+        /* TARJETA */
+        .card { 
+            background: rgba(255, 255, 255, 0.03); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            padding: 40px 30px; 
+            position: relative;
+            transition: 0.5s all ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 320px; 
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, #00f2fe, #ff0055);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+
+        .card:hover { 
+            background: rgba(255, 255, 255, 0.07);
+            border-color: #00f2fe;
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 242, 254, 0.15);
+        }
+
+        .card:hover::before { transform: translateX(0); }
+
+        .card-num {
+            position: absolute;
+            top: 20px; right: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .card h2 { 
+            font-family: 'Orbitron', sans-serif; 
+            color: #00f2fe; 
+            font-size: 1.2rem; 
+            margin-bottom: 15px; 
+            text-transform: uppercase;
+        }
+
+        /* DESCRIPCIÓN JUSTIFICADA */
+        .card p { 
+            color: #ccc; 
+            font-size: 0.9rem; 
+            margin-bottom: 20px;
+            text-align: justify; /* <--- ESTA ES LA LÍNEA CLAVE */
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            color: #ff0055;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* PIE DE PÁGINA */
+        .pie-pagina {
+            background-color: #020408; 
+            border-top: 2px solid #00f2fe;
+            padding: 50px 5% 20px 5%; 
+            margin-top: 50px; 
+            font-family: 'Fira Code', monospace;
+        }
+
+        .pie-contenido {
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 40px; 
+            max-width: 1200px; 
+            margin: 0 auto;
+        }
+
+        .pie-columna h4 { 
+            font-family: 'Orbitron', sans-serif; 
+            color: #00f2fe; 
+            margin-bottom: 20px; 
+            text-transform: uppercase; 
+        }
+
+        .pie-columna p, .pie-columna li { 
+            color: #888; 
+            font-size: 0.9rem; 
+            line-height: 1.6; 
+            list-style: none; 
+        }
+
+        .pie-columna ul li { 
+            margin-bottom: 10px; 
+            transition: 0.3s; 
+        }
+
+        .pie-columna ul li:hover { 
+            color: #fff; 
+            padding-left: 5px; 
+        }
+
+        .barra-derechos {
+            text-align: center; 
+            margin-top: 50px; 
+            padding-top: 20px; 
+            border-top: 1px solid #1a1a1a;
+            color: #444; 
+            font-size: 0.8rem; 
+            letter-spacing: 1px;
+        }
+
+        .resaltado-tech { color: #ff0055; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header class="header-seccion">
+        <h1>PROYECTOS BTPI</h1>
+        <p>Proyectos y actividades destacadas del Bachillerato Técnico Profesional en Informática del Instituto Gubernamental Polivalente Roberto Micheletti Baín.</p>
+    </header>
+
+    <main class="contenedor-grid">
+        
+        <article class="card">
+            <span class="card-num">01</span>
+            <span class="tag">Multimedia</span>
+            <h2>Desde el Colegio</h2>
+            <p>Programa de televisión creado y gestionado íntegramente por alumnos de Informática para potenciar la comunicación y creatividad.</p>
+        </article>
+
+        <article class="card">
+            <span class="card-num">02</span>
+            <span class="tag">Comunidad</span>
+            <h2>Proyecto TES 2026</h2>
+            <p>Transformación del entorno escolar y apoyo solidario a pacientes oncológicos, uniendo el servicio comunitario con la mejora de nuestra institución.</p>
+        </article>
+
+        <article class="card">
+            <span class="card-num">03</span>
+            <span class="tag">Software</span>
+            <h2>Desarrollo de Software</h2>
+            <p>Creación de programas y soluciones lógicas utilizando lenguajes de programación como Pascal y Visual Basic.</p>
+        </article>
+
+        <article class="card">
+            <span class="card-num">04</span>
+            <span class="tag">Publicidad</span>
+            <h2>Diseño Gráfico</h2>
+            <p>Producción de materiales visuales y estrategias de comunicación profesional con herramientas como Corel Draw y Canva.</p>
+        </article>
+
+        <article class="card">
+            <span class="card-num">05</span>
+            <span class="tag">Académico</span>
+            <h2>Tecnología III Año</h2>
+            <p>Proyectos integrales donde los jóvenes de último año aplican todos sus conocimientos técnicos antes de graduarse.</p>
+        </article>
+
+        <article class="card">
+            <span class="card-num">06</span>
+            <span class="tag">Hardware</span>
+            <h2>Soporte Técnico</h2>
+            <p>Prácticas enfocadas en el mantenimiento preventivo y correctivo de equipos para asegurar su rendimiento óptimo.</p>
+        </article>
+
+        <article class="card">
+            <span class="card-num">07</span>
+            <span class="tag">Protección</span>
+            <h2>Seguridad Digital</h2>
+            <p>Investigación y aplicación de protocolos de seguridad para proteger la información contra amenazas informáticas.</p>
+        </article>
+
+        <article class="card">
+            <span class="card-num">08</span>
+            <span class="tag">Creatividad</span>
+            <h2>Contenido Digital</h2>
+            <p>Creación de piezas multimedia y edición audiovisual profesional para el emprendimiento laboral.</p>
+        </article>
+
+        <article class="card">
+            <span class="card-num">09</span>
+            <span class="tag">Infraestructura</span>
+            <h2>Exposiciones de Redes</h2>
+            <p>Demostraciones técnicas sobre configuración, protocolos y seguridad de redes realizadas por alumnos de 12 grado.</p>
+        </article>
+
+    </main>
+
+
+    <footer class="pie-pagina">
+        <div class="pie-contenido">
+            <div class="pie-columna">
+                <h4>BTP INFORMÁTICA</h4>
+                <p>Formando los líderes tecnológicos del mañana en el Instituto Gubernamental Polivalente Roberto Micheletti Baín.</p>
+                <p style="margin-top: 15px;">Agua Blanca Sur, El Progreso, Yoro.</p>
+            </div>
+            <div class="pie-columna">
+                <h4>ESPECIALIDADES</h4>
+                <ul>
+                    <li>Software y Desarrollo</li>
+                    <li>Hardware y Redes</li>
+                    <li>Mantenimiento Técnico</li>
+                </ul>
+            </div>
+            <div class="pie-columna">
+                <h4>ESTADO CENTRAL</h4>
+                <p>Sede: BTPI - Micheletti</p>
+                <p>Labs: <span class="resaltado-tech">OPERATIVOS 100%</span></p>
+                <p>Versión Académica: 2026</p>
+            </div>
+        </div>
+        <div class="barra-derechos">
+            <p>&copy; 2026 BACHILLERATO TÉCNICO PROFESIONAL EN INFORMÁTICA - INSTITUTO GUBERNAMENTAL POLIVALENTE ROBERTO MICHELETTI BAÍN</p>
+        </div>
+    </footer>
+
+</body>
+</html>

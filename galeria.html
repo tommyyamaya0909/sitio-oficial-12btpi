@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Galería - BTPI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset de estilos: elimina márgenes y paddings por defecto de los navegadores */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* Configuración del fondo oscuro y la fuente principal del cuerpo */
+        body { background-color: #010203; color: #fff; font-family: 'Fira Code', monospace; padding: 40px; }
+        
+        /* Contenedor del título superior */
+        .header-galeria {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        /* Estilo del título principal con efecto de brillo neón (text-shadow) */
+        .header-galeria h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00f2fe;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Sistema de rejilla (Grid) que organiza las imágenes automáticamente según el ancho de pantalla */
+        .tablero-visual {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Estilo de la tarjeta individual de cada imagen */
+        .card-visual {
+            background: #020812;
+            border: 1px solid #1a1a1a;
+            padding: 10px;
+            transition: 0.4s;
+            position: relative; /* Necesario para posicionar la esquina decorativa */
+        }
+
+        /* Efecto visual al pasar el mouse sobre la tarjeta */
+        .card-visual:hover {
+            border-color: #ff0055;
+            box-shadow: 0 0 30px rgba(255, 0, 85, 0.2);
+            transform: translateY(-5px); /* Eleva la tarjeta ligeramente */
+        }
+
+        /* Marco negro que contiene la imagen y recorta el exceso al hacer zoom */
+        .contenedor-img {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            border: 1px solid #000;
+            background: #000;
+        }
+
+        /* Estilo inicial de la imagen: oscurecida y en escala de grises */
+        .contenedor-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ajusta la imagen para llenar el contenedor sin deformarse */
+            filter: grayscale(60%) brightness(0.6);
+            transition: 0.6s ease-in-out;
+        }
+
+        /* Efecto al pasar el mouse: la imagen recupera color, brillo y aumenta de tamaño (zoom) */
+        .card-visual:hover .contenedor-img img {
+            filter: grayscale(0%) brightness(1.1);
+            transform: scale(1.1);
+        }
+
+        /* Esquina decorativa rosada en la parte superior izquierda de cada tarjeta */
+        .corner {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 25px;
+            height: 25px;
+            border-top: 2px solid #ff0055;
+            border-left: 2px solid #ff0055;
+            z-index: 10;
+        }
+		
+        /* --- PIE DE PÁGINA --- */
+        /* Estructura del footer con 3 columnas de contenido */
+        .pie-pagina {
+            background-color: #020408; 
+            border-top: 2px solid #00f2fe;
+            padding: 50px 5% 20px 5%; 
+            margin-top: 50px; 
+            font-family: 'Fira Code', monospace;
+        }
+
+        .pie-contenido {
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 40px; 
+            max-width: 1200px; 
+            margin: 0 auto;
+        }
+
+        .pie-columna h4 { 
+            font-family: 'Orbitron', sans-serif; 
+            color: #00f2fe; 
+            margin-bottom: 20px; 
+            text-transform: uppercase; 
+        }
+
+        .pie-columna p, .pie-columna li { 
+            color: #888; 
+            font-size: 0.9rem; 
+            line-height: 1.6; 
+            list-style: none; 
+        }
+
+        .pie-columna ul li { 
+            margin-bottom: 10px; 
+            transition: 0.3s; 
+        }
+
+        .pie-columna ul li:hover { 
+            color: #fff; 
+            padding-left: 5px; 
+        }
+
+        .barra-derechos {
+            text-align: center; 
+            margin-top: 50px; 
+            padding-top: 20px; 
+            border-top: 1px solid #1a1a1a;
+            color: #444; 
+            font-size: 0.8rem; 
+            letter-spacing: 1px;
+        }
+
+        .resaltado-tech { color: #ff0055; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="header-galeria">
+        <h1>BTPI Galería</h1>
+    </div>
+
+    <div class="tablero-visual">
+
+        <div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria1.jpg" alt="Imagen 1">
+            </div>
+        </div>
+
+        <div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria2.jpg" alt="Imagen 2">
+            </div>
+        </div>
+
+        <div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria3.jpg" alt="Imagen 3">
+            </div>
+        </div>
+
+        <div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria4.jpeg" alt="Imagen 4">
+            </div>
+        </div>
+
+        <div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria5.jpg" alt="Imagen 5">
+            </div>
+        </div>
+
+        <div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria6.jpg" alt="Imagen 6">
+            </div>
+        </div>
+		
+		<div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria7.jpg" alt="Imagen 7">
+            </div>
+        </div>
+		
+		<div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria8.jpg" alt="Imagen 8">
+            </div>
+        </div>
+		
+		<div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria9.jpg" alt="Imagen 9">
+            </div>
+        </div>
+		
+		<div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria10.jpg" alt="Imagen 10">
+            </div>
+        </div>
+		
+		<div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria11.jpg" alt="Imagen 11">
+            </div>
+        </div>
+		
+		<div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria12.jpg" alt="Imagen 12">
+            </div>
+        </div>
+		
+		<div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria13.jpg" alt="Imagen 13">
+            </div>
+        </div>
+		
+		<div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria14.jpg" alt="Imagen 14">
+            </div>
+        </div>
+		
+		<div class="card-visual">
+            <div class="corner"></div>
+            <div class="contenedor-img">
+                <img src="Imagenes/galeria15.jpg" alt="Imagen 15">
+            </div>
+        </div>
+
+    </div>
+	
+    <footer class="pie-pagina">
+        <div class="pie-contenido">
+            <div class="pie-columna">
+                <h4>BTP INFORMÁTICA</h4>
+                <p>Formando los líderes tecnológicos del mañana en el Instituto Gubernamental Polivalente Roberto Micheletti Baín.</p>
+                <p style="margin-top: 15px;">Agua Blanca Sur, El Progreso, Yoro.</p>
+            </div>
+            <div class="pie-columna">
+                <h4>ESPECIALIDADES</h4>
+                <ul>
+                    <li>Software y Desarrollo</li>
+                    <li>Hardware y Redes</li>
+                    <li>Mantenimiento Técnico</li>
+                </ul>
+            </div>
+            <div class="pie-columna">
+                <h4>ESTADO CENTRAL</h4>
+                <p>Sede: BTPI - Micheletti</p>
+                <p>Labs: <span class="resaltado-tech">OPERATIVOS 100%</span></p>
+                <p>Versión Académica: 2026</p>
+            </div>
+        </div>
+        <div class="barra-derechos">
+            <p>&copy; 2026 BACHILLERATO TÉCNICO PROFESIONAL EN INFORMÁTICA - INSTITUTO GUBERNAMENTAL POLIVALENTE ROBERTO MICHELETTI BAÍN</p>
+        </div>
+    </footer>
+	
+</body>
+</html>

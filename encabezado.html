@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encabezado - BTPI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* RESET BÁSICO */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #010203; }
+
+        /* CABECERA PRINCIPAL */
+        .cabecera-tecnica {
+            width: 100%;
+            height: 100px;
+            background: rgba(2, 4, 8, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            border-bottom: 2px solid #00f2fe;
+            position: fixed;
+            top: 0;
+            z-index: 9999;
+            backdrop-filter: blur(15px);
+            font-family: 'Orbitron', sans-serif;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+        }
+
+        /* CONTENEDOR DEL LOGO (IMAGEN + TEXTO) */
+        .bloque-logo {
+            display: flex;
+            align-items: center; /* Alinea verticalmente logo y texto */
+            gap: 15px; /* Espacio entre la imagen y las letras */
+            cursor: pointer;
+        }
+
+        .logo-img {
+            height: 140px; /* Tamaño ajustable del logo */
+            width: auto;
+            filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.6));
+            transition: transform 0.3s ease;
+        }
+
+        .bloque-logo:hover .logo-img {
+            transform: scale(1.1) rotate(-3deg);
+        }
+
+        .texto-logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bloque-logo h1 {
+            font-size: 25px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.8);
+            line-height: 1;
+        }
+
+        .bloque-logo span {
+            font-family: 'Fira Code', monospace;
+            color: #00f2fe;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* NAVEGACIÓN */
+        .menu-navegacion ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+
+        .menu-navegacion ul li {
+            position: relative;
+        }
+
+        .menu-navegacion ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            padding: 15px 20px;
+            display: block;
+            transition: 0.3s all ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* EFECTOS HOVER NAVEGACIÓN */
+        .menu-navegacion ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 100%;
+            background: rgba(0, 242, 254, 0.1);
+            transition: 0.4s ease;
+            z-index: -1;
+        }
+
+        .menu-navegacion ul li a:hover::before {
+            width: 100%;
+            border-left: 3px solid #00f2fe;
+        }
+
+        .menu-navegacion ul li a::after {
+            content: '/>';
+            position: absolute;
+            right: -5px;
+            opacity: 0;
+            color: #ff0055; 
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .menu-navegacion ul li a:hover::after {
+            right: 5px;
+            opacity: 1;
+        }
+
+        .menu-navegacion ul li a:hover {
+            color: #00f2fe;
+            text-shadow: 0 0 8px rgba(0, 242, 254, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .barra-activa {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #00f2fe;
+            box-shadow: 0 0 10px #00f2fe;
+            transition: 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .menu-navegacion ul li:hover .barra-activa {
+            width: 70%;
+        }
+
+        /* LÍNEA DE ESCANEO ANIMADA */
+        .cabecera-tecnica::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f2fe, #fff, #00f2fe, transparent);
+            background-size: 200% 100%;
+            animation: flujo-escaneo 4s linear infinite;
+        }
+
+        @keyframes flujo-escaneo {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="cabecera-tecnica">
+        <div class="bloque-logo">
+            <img src="Imagenes/logo.png" alt="Logo" class="logo-img">
+            
+            <div class="texto-logo">
+                <h1>12 BTPI</h1>
+                <span>&gt;_ BACHILLERATO TÉCNICO PROFESIONAL EN INFORMATICA</span>
+            </div>
+        </div>
+        
+        <nav class="menu-navegacion">
+            <ul>
+                <li>
+                    <a href="inicio.html" target="contenido">Inicio</a>
+                    <div class="barra-activa"></div>
+                </li>
+                <li>
+                    <a href="sobre_nosotros.html" target="contenido">Sobre Nosotros</a>
+                    <div class="barra-activa"></div>
+                </li>
+                <li>
+                    <a href="proyectos.html" target="contenido">Proyectos</a>
+                    <div class="barra-activa"></div>
+                </li>
+                <li>
+                    <a href="servicios.html" target="contenido">Servicios</a>
+                    <div class="barra-activa"></div>
+                </li>
+                <li>
+                    <a href="galeria.html" target="contenido">Galería</a>
+                    <div class="barra-activa"></div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - BTPI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #010203; color: #fff; font-family: 'Fira Code', monospace; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* --- 1. CARRUSEL --- */
+        .contenedor-banner {
+            width: 100%; height: 450px; position: relative;
+            overflow: hidden; border-bottom: 3px solid #00f2fe;
+        }
+        .vistas-banner {
+            display: flex; width: 300%; height: 100%;
+            animation: animacion-banner 15s infinite ease-in-out;
+        }
+        .foto-banner { width: 100%; height: 100%; position: relative; }
+        .foto-banner img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); }
+        .texto-banner {
+            position: absolute; top: 50%; left: 8%; transform: translateY(-50%);
+            z-index: 10; font-family: 'Orbitron', sans-serif;
+        }
+        .texto-banner h2 { font-size: 3.5rem; color: #00f2fe; text-shadow: 0 0 15px #00f2fe; }
+
+        @keyframes animacion-banner {
+            0%, 30% { margin-left: 0; }
+            33%, 63% { margin-left: -100%; }
+            66%, 96% { margin-left: -200%; }
+            100% { margin-left: 0; }
+        }
+
+        /* --- 2. INFO CARRERA --- */
+        .seccion-info {
+            max-width: 1100px; margin: 60px auto; padding: 40px;
+            background: rgba(2, 8, 18, 0.9); border-left: 5px solid #00f2fe;
+        }
+        .seccion-info h3 { font-family: 'Orbitron', sans-serif; font-size: 2.2rem; color: #fff; margin-bottom: 15px; }
+        .seccion-info p { text-align: justify; line-height: 1.6; }
+        .subrayado { width: 80px; height: 4px; background: #ff0055; margin-bottom: 25px; }
+
+        /* --- 3. NUESTRAS MATERIAS (DUODÉCIMO) --- */
+        .titulo-seccion {
+            text-align: center; font-family: 'Orbitron', sans-serif;
+            color: #00f2fe; font-size: 2.2rem; margin: 60px 0 40px; text-transform: uppercase;
+        }
+        
+        .grid-materias {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; max-width: 1200px; margin: 0 auto; padding: 0 20px;
+        }
+
+        .tarjeta-materia {
+            background: #050a14; border: 1px solid #1a1a1a;
+            border-radius: 10px; overflow: hidden; transition: 0.4s;
+        }
+
+        .tarjeta-materia:hover {
+            transform: translateY(-10px); border-color: #00f2fe;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.2);
+        }
+
+        .tarjeta-materia img { width: 100%; height: 180px; object-fit: cover; border-bottom: 2px solid #ff0055; }
+        
+        .info-materia { padding: 20px; }
+        .info-materia h4 { font-family: 'Orbitron', sans-serif; color: #00f2fe; margin-bottom: 10px; font-size: 1.1rem; }
+        .info-materia p { text-align: justify; font-size: 0.85rem; color: #bbb; line-height: 1.5; }
+
+        /* --- 4. ÁREAS Y DOCENTES --- */
+        .contenedor-areas {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px; max-width: 1200px; margin: 60px auto; padding: 0 20px;
+        }
+
+        .grid-docentes {
+            display: flex; justify-content: center; gap: 50px; flex-wrap: wrap; margin-bottom: 80px;
+        }
+        .tarjeta-docente {
+            width: 350px; background: #020812; padding: 40px; border: 1px solid #1a1a1a;
+            text-align: center; transition: 0.5s; cursor: pointer;
+        }
+        .tarjeta-docente:hover {
+            transform: translateY(-20px) rotate(1deg); border-color: #00f2fe;
+            box-shadow: 0 15px 40px rgba(0, 242, 254, 0.3);
+        }
+        .foto-docente {
+            width: 180px; height: 180px; border-radius: 50%; margin: 0 auto 25px;
+            border: 4px solid #00f2fe; overflow: hidden;
+        }
+        .foto-docente img { width: 100%; height: 100%; object-fit: cover; }
+        .tarjeta-docente h4 { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; color: #fff; }
+
+        /* --- PIE DE PÁGINA --- */
+        /* Estructura del footer con 3 columnas de contenido */
+        .pie-pagina {
+            background-color: #020408; 
+            border-top: 2px solid #00f2fe;
+            padding: 50px 5% 20px 5%; 
+            margin-top: 50px; 
+            font-family: 'Fira Code', monospace;
+        }
+
+        .pie-contenido {
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 40px; 
+            max-width: 1200px; 
+            margin: 0 auto;
+        }
+
+        .pie-columna h4 { 
+            font-family: 'Orbitron', sans-serif; 
+            color: #00f2fe; 
+            margin-bottom: 20px; 
+            text-transform: uppercase; 
+        }
+
+        .pie-columna p, .pie-columna li { 
+            color: #888; 
+            font-size: 0.9rem; 
+            line-height: 1.6; 
+            list-style: none; 
+        }
+
+        .pie-columna ul li { 
+            margin-bottom: 10px; 
+            transition: 0.3s; 
+        }
+
+        .pie-columna ul li:hover { 
+            color: #fff; 
+            padding-left: 5px; 
+        }
+
+        .barra-derechos {
+            text-align: center; 
+            margin-top: 50px; 
+            padding-top: 20px; 
+            border-top: 1px solid #1a1a1a;
+            color: #444; 
+            font-size: 0.8rem; 
+            letter-spacing: 1px;
+        }
+
+        .resaltado-tech { color: #ff0055; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-banner">
+        <div class="vistas-banner">
+            <div class="foto-banner">
+                <div class="texto-banner"><h2>BACHILLERATO TÉCNICO<br>EN INFORMÁTICA</h2></div>
+                <img src="Imagenes/banner1.jpg" alt="Estudiantes">
+            </div>
+            <div class="foto-banner">
+                <div class="texto-banner"><h2>TECNOLOGÍA Y<br>DISCIPLINA</h2></div>
+                <img src="Imagenes/banner2.jpg" alt="Laboratorio">
+            </div>
+            <div class="foto-banner">
+                <div class="texto-banner"><h2>TRANSFORMANDO IDEAS<br>EN CODIGOS</h2></div>
+                <img src="Imagenes/banner3.jpeg" alt="Código">
+            </div>
+        </div>
+    </div>
+
+    <main class="seccion-info">
+        <div class="subrayado"></div>
+        <h3>BACHILLERATO TÉCNICO PROFESIONAL EN INFORMÁTICA</h3>
+        <p>
+            El BTPI del Instituto Gubernamental Polivalente Roberto Micheletti Baín forma expertos en tecnología preparados para los retos del siglo XXI. En nuestro último año, nos enfocamos en el desarrollo avanzado de software, infraestructura de redes y mantenimiento especializado.
+        </p>
+    </main>
+
+    <h2 class="titulo-seccion">Nuestras Materias</h2>
+    <div class="grid-materias">
+        <div class="tarjeta-materia">
+            <img src="Imagenes/materia1.jpg" alt="Producciones Digitales">
+            <div class="info-materia">
+                <h4>Producciones Digitales</h4>
+                <p>Creación de diseños vectoriales y edición profesional utilizando CorelDRAW, Adobe Illustrator y Photoshop.</p>
+            </div>
+        </div>
+        <div class="tarjeta-materia">
+            <img src="Imagenes/materia2.jpg" alt="Desarrollo Web">
+            <div class="info-materia">
+                <h4>Desarrollo Web</h4>
+                <p>Diseño y estructuración de páginas web utilizando herramientas como Notepad++ y Adobe Dreamweaver.</p>
+            </div>
+        </div>
+        <div class="tarjeta-materia">
+            <img src="Imagenes/materia3.jpg" alt="Mantenimiento">
+            <div class="info-materia">
+                <h4>Mantenimiento y Reparación</h4>
+                <p>Servicio técnico de computadoras, incluyendo limpieza física de componentes internos y formateo de sistemas.</p>
+            </div>
+        </div>
+        <div class="tarjeta-materia">
+            <img src="Imagenes/materia4.jpg" alt="Redes">
+            <div class="info-materia">
+                <h4>Redes Informáticas</h4>
+                <p>Estudio y configuración de diferentes infraestructuras de red, incluyendo redes WAN, LAN, MAN y CAN.</p>
+            </div>
+        </div>
+        <div class="tarjeta-materia">
+            <img src="Imagenes/materia5.png" alt="Gestión Empresarial">
+            <div class="info-materia">
+                <h4>Gestión Empresarial</h4>
+                <p>Planificación y ejecución de proyectos enfocados en la creación y manejo de un sistema de información.</p>
+            </div>
+        </div>
+        <div class="tarjeta-materia">
+            <img src="Imagenes/materia6.jpg" alt="Programación II">
+            <div class="info-materia">
+                <h4>Programación II</h4>
+                <p>Desarrollo de lógica avanzada y administración de bases de datos relacionales mediante el lenguaje SQL.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="titulo-seccion">Nuestras Áreas</h2>
+    <section class="contenedor-areas">
+        <div class="tarjeta-materia">
+            <img src="Imagenes/lab1.jpeg" alt="Laboratorio 1">
+            <div class="info-materia">
+                <h4>LABORATORIO #1</h4>
+                <p>Área de Desarrollo Web, Producciones Digitales y Mantenimiento y Reparación.</p>
+            </div>
+        </div>
+        <div class="tarjeta-materia">
+            <img src="Imagenes/lab2.jpg" alt="Laboratorio 2">
+            <div class="info-materia">
+                <h4>LABORATORIO #2</h4>
+                <p>Área de Redes Informáticas, Gestión de Sistemas y Programación II.</p>
+            </div>
+        </div>
+        <div class="tarjeta-materia">
+            <img src="Imagenes/taller.jpeg" alt="Taller">
+            <div class="info-materia">
+                <h4>TALLER TÉCNICO</h4>
+                <p>Espacio práctico para el ensamble y reparación de equipo computacional.</p>
+            </div>
+        </div>
+    </section>
+
+    <h2 class="titulo-seccion">Docentes</h2>
+    <div class="grid-docentes">
+        <div class="tarjeta-docente">
+            <div class="foto-docente"><img src="Imagenes/Prof_Karla.jpeg" alt="Karla Andrade"></div>
+            <h4>Karla Suyapa Andrade</h4>
+            <p style="color: #00f2fe; margin-top:10px;">Docente de Informática</p>
+        </div>
+        <div class="tarjeta-docente">
+            <div class="foto-docente"><img src="Imagenes/Prof_Stanly.jpeg" alt="Kevin Rodríguez"></div>
+            <h4>Kevin Stanly Rodríguez</h4>
+            <p style="color: #00f2fe; margin-top:10px;">Docente de Informática</p>
+        </div>
+    </div>
+
+    <footer class="pie-pagina">
+        <div class="pie-contenido">
+            <div class="pie-columna">
+                <h4>BTP INFORMÁTICA</h4>
+                <p>Formando los líderes tecnológicos del mañana en el Instituto Gubernamental Polivalente Roberto Micheletti Baín.</p>
+                <p style="margin-top: 15px;">Agua Blanca Sur, El Progreso, Yoro.</p>
+            </div>
+            <div class="pie-columna">
+                <h4>ESPECIALIDADES</h4>
+                <ul>
+                    <li>Software y Desarrollo</li>
+                    <li>Hardware y Redes</li>
+                    <li>Mantenimiento Técnico</li>
+                </ul>
+            </div>
+            <div class="pie-columna">
+                <h4>ESTADO CENTRAL</h4>
+                <p>Sede: BTPI - Micheletti</p>
+                <p>Labs: <span class="resaltado-tech">OPERATIVOS 100%</span></p>
+                <p>Versión Académica: 2026</p>
+            </div>
+        </div>
+        <div class="barra-derechos">
+            <p>&copy; 2026 BACHILLERATO TÉCNICO PROFESIONAL EN INFORMÁTICA - INSTITUTO GUBERNAMENTAL POLIVALENTE ROBERTO MICHELETTI BAÍN</p>
+        </div>
+    </footer>
+
+</body>
+</html>

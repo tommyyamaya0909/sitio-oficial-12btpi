@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sobre Nosotros - BTPI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        /* RESET GENERAL: Quita margenes por defecto y define la fuente base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #010203; color: #fff; font-family: 'Fira Code', monospace; padding: 40px; line-height: 1.8; }
+
+        /* CONTENEDOR GRID: Organiza la página en dos columnas (2 partes para texto, 1 para barra lateral) */
+        .contenedor-principal { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+
+        /* TIPOGRAFÍA: Estilos para los títulos con la fuente Orbitron */
+        h1, h2, h3 { font-family: 'Orbitron', sans-serif; color: #00f2fe; text-transform: uppercase; margin-bottom: 20px; }
+        h1 { font-size: 2.5rem; border-bottom: 2px solid #ff0055; padding-bottom: 15px; grid-column: 1 / -1; }
+
+        /* TEXTO JUSTIFICADO: Aplica el alineado recto en ambos lados para los párrafos */
+        .texto-principal p { margin-bottom: 20px; color: #ccc; text-align: justify; }
+        .destacado { color: #ff0055; font-weight: bold; }
+        
+        /* CAJAS DE IMAGEN: Estilo visual para los contenedores de fotos con efecto hover */
+        .caja-imagen { border: 2px solid #1a1a1a; padding: 10px; background: #020812; transition: 0.3s; margin-bottom: 20px; }
+        .caja-imagen:hover { border-color: #00f2fe; transform: scale(1.02); }
+        .caja-imagen img { width: 100%; height: auto; object-fit: cover; filter: grayscale(50%) brightness(80%); }
+        .caja-imagen img:hover { filter: none; }
+        .pie-imagen { font-size: 0.8rem; color: #666; text-align: center; margin-top: 10px; font-style: italic; }
+
+        /* PERFIL DEL EGRESADO: Cuadro con borde punteado y lista en dos columnas */
+        .perfil-egresado { background: rgba(0, 242, 254, 0.05); padding: 30px; border-radius: 8px; border: 1px dashed #00f2fe; margin-top: 40px; grid-column: 1 / -1; }
+        .perfil-egresado h2 { text-align: left; }
+        .perfil-egresado p { text-align: justify; margin-bottom: 20px; color: #ccc; }
+        .perfil-egresado ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 15px 30px; }
+        .perfil-egresado li { padding-left: 20px; position: relative; color: #bbb; text-align: justify; }
+        .perfil-egresado li::before { content: "›"; position: absolute; left: 0; color: #ff0055; font-weight: bold; font-size: 1.2rem; }
+		
+        /* --- PIE DE PÁGINA --- */
+        /* Estructura del footer con 3 columnas de contenido */
+        .pie-pagina {
+            background-color: #020408; 
+            border-top: 2px solid #00f2fe;
+            padding: 50px 5% 20px 5%; 
+            margin-top: 50px; 
+            font-family: 'Fira Code', monospace;
+        }
+
+        .pie-contenido {
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 40px; 
+            max-width: 1200px; 
+            margin: 0 auto;
+        }
+
+        .pie-columna h4 { 
+            font-family: 'Orbitron', sans-serif; 
+            color: #00f2fe; 
+            margin-bottom: 20px; 
+            text-transform: uppercase; 
+        }
+
+        .pie-columna p, .pie-columna li { 
+            color: #888; 
+            font-size: 0.9rem; 
+            line-height: 1.6; 
+            list-style: none; 
+        }
+
+        .pie-columna ul li { 
+            margin-bottom: 10px; 
+            transition: 0.3s; 
+        }
+
+        .pie-columna ul li:hover { 
+            color: #fff; 
+            padding-left: 5px; 
+        }
+
+        .barra-derechos {
+            text-align: center; 
+            margin-top: 50px; 
+            padding-top: 20px; 
+            border-top: 1px solid #1a1a1a;
+            color: #444; 
+            font-size: 0.8rem; 
+            letter-spacing: 1px;
+        }
+
+        .resaltado-tech { color: #ff0055; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-principal">
+        <h1>SOBRE NUESTRA CARRERA</h1>
+
+        <div class="texto-principal">
+            <h2>SOBRE NOSOTROS</h2>
+            <p>El <span class="destacado">Bachillerato Técnico Profesional en Informática (BTPI)</span> representa la vanguardia educativa del Instituto Gubernamental Polivalente Roberto Micheletti Baín. Situado en el corazón de Agua Blanca Sur, El Progreso, este programa surge para satisfacer la necesidad de técnicos especializados en el departamento de Yoro y sus alrededores.</p>
+            <p>Nuestra formación integra el pensamiento lógico, la arquitectura de sistemas y el desarrollo tecnológico avanzado. A través de una metodología basada en proyectos, el estudiante se sumerge en entornos reales de trabajo, garantizando que al egresar sea capaz de liderar procesos de transformación digital en cualquier organización.</p>
+            
+            <div class="caja-imagen">
+                <img src="Imagenes/sobrenosotros2.jpeg" alt="Fachada del Instituto">
+                <p class="pie-imagen">Entrada principal del Instituto Gubernamental Polivalente Roberto Micheletti Baín.</p>
+            </div>
+
+            <h2>Filosofía Técnica</h2>
+            <p>La carrera se rige por la excelencia técnica y humana. Formamos profesionales bajo los valores de <span class="destacado">Innovación, Disciplina y Ética</span>, capacitados para enfrentar los retos de la industria 4.0, el manejo de Big Data y la seguridad de la información, siempre priorizando el bienestar de la comunidad y el desarrollo nacional.</p>
+        </div>
+
+        <div class="barra-lateral">
+            <div class="caja-imagen">
+                <img src="Imagenes/sobrenosotros.jpeg" alt="Generación BTPI 2026">
+            </div>
+            
+            <h3>Datos Clave</h3>
+            <p style="font-size:0.9rem; color:#888;">Nivel: Educación Media<br>Duración: 3 años académicos<br>Ubicación: Agua Blanca Sur, El Progreso, Yoro</p>
+        </div>
+
+        <div class="perfil-egresado">
+            <h2>Perfil Profesional del Egresado</h2>
+            <p>Al culminar sus estudios en nuestra institución, el egresado estará plenamente facultado para:</p>
+            <ul>
+                <li>Ejecutar el mantenimiento preventivo y correctivo de equipo informático.</li>
+                <li>Diseñar y gestionar infraestructuras de redes locales y soluciones inalámbricas.</li>
+                <li>Desarrollar software a medida utilizando lenguajes de programación modernos.</li>
+                <li>Crear y administrar bases de datos relacionales mediante lenguaje SQL.</li>
+                <li>Implementar sitios web dinámicos y responsivos con HTML5 y CSS3.</li>
+                <li>Configurar sistemas operativos y software de aplicación avanzada.</li>
+                <li>Brindar soporte técnico presencial y remoto de alta calidad.</li>
+                <li>Emprender proyectos tecnológicos con visión empresarial y de gestión.</li>
+            </ul>
+        </div>
+
+    </div>
+	
+    <footer class="pie-pagina">
+        <div class="pie-contenido">
+            <div class="pie-columna">
+                <h4>BTP INFORMÁTICA</h4>
+                <p>Formando los líderes tecnológicos del mañana en el Instituto Gubernamental Polivalente Roberto Micheletti Baín.</p>
+                <p style="margin-top: 15px;">Agua Blanca Sur, El Progreso, Yoro.</p>
+            </div>
+            <div class="pie-columna">
+                <h4>ESPECIALIDADES</h4>
+                <ul>
+                    <li>Software y Desarrollo</li>
+                    <li>Hardware y Redes</li>
+                    <li>Mantenimiento Técnico</li>
+                </ul>
+            </div>
+            <div class="pie-columna">
+                <h4>ESTADO CENTRAL</h4>
+                <p>Sede: BTPI - Micheletti</p>
+                <p>Labs: <span class="resaltado-tech">OPERATIVOS 100%</span></p>
+                <p>Versión Académica: 2026</p>
+            </div>
+        </div>
+        <div class="barra-derechos">
+            <p>&copy; 2026 BACHILLERATO TÉCNICO PROFESIONAL EN INFORMÁTICA - INSTITUTO GUBERNAMENTAL POLIVALENTE ROBERTO MICHELETTI BAÍN</p>
+        </div>
+    </footer>
+
+</body>
+</html>
